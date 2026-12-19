@@ -1,0 +1,26 @@
+name: Build Asfi APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build APK with Buildozer
+        id: buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          command: buildozer android debug
+          buildozer_version: stable
+
+      - name: Save the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Asfi-APK
+          path: ${{ steps.buildozer.outputs.filename }}
